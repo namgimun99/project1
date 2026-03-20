@@ -3,6 +3,9 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import Login from './Login';
 import Home from './Home';
+import StockDashboard from './StockDashboard';
+import StockDetail from './StockDetail';
+import AccuracyHistory from './AccuracyHistory';
 
 function App() {
 
@@ -32,7 +35,8 @@ function App() {
                    }}>
                    <h2>Project Main</h2>
 
-               <div>
+               <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                 <a href="/stock" style={{ textDecoration: 'none', color: '#2196F3' }}>증시 대시보드</a>
                  {user ? (
                    <span>👤 {user} 님</span>
                  ) : (
@@ -46,6 +50,9 @@ function App() {
         <Routes>
           <Route path="/login" element={<Login/>} />
           <Route path="/home" element={<Home/>} />
+          <Route path="/stock" element={<StockDashboard/>} />
+          <Route path="/stock/detail/:stockCode" element={<StockDetail/>} />
+          <Route path="/stock/accuracy" element={<AccuracyHistory/>} />
         </Routes>
       </div>
     </Router>
